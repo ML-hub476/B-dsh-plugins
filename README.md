@@ -14,14 +14,6 @@ _Last updated: 3 December 2026._
 | **B-dsh Skills Browser** | `@ml-hub476/b-dsh-skills-browser` | A **Skills** page in the DSH sidebar: every skill the app can load, with its description, source, file path, and an editor for personal skills. | 0.1.0 | [dsh-b-skills-browser](https://github.com/ML-hub476/dsh-b-skills-browser) |
 | **B-dsh LocalAndOnline model connection** | `@ml-hub476/b-dsh-local-and-online-model-connection` | One install for local GGUF models (download, run, OpenAI-compatible endpoint) and Claude / ChatGPT account sign-in on the Models page. | 0.1.0 | [dsh-b-ai-model-connection](https://github.com/ML-hub476/dsh-b-ai-model-connection) |
 
-## Not public yet
-
-Listed so nothing gets forgotten. They move up to **Public** the day they are published.
-
-| Plugin | Package | What it is | Status |
-| --- | --- | --- | --- |
-| **Workspace guard** | `@local/dsh-workspace-guard` | Canonical workspace path resolution and a startup audit for DSH. | local only |
-| **Denobee** | `@ml-hub476/b-dsh-agent-design` | A web UI/UX design agent preset that measures before and after every change. | private repo |
 
 ## How one of these is installed
 

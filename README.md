@@ -1,24 +1,22 @@
 # Bing's DSH plugins
 
 One index of the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH)
-plugins I build and publish. Every published plugin links to the repository that holds its
-source. This page is what I check when I want to know what exists, what is public, and what
-still needs work.
+plugins I have published. Every entry links to the repository that holds its source. This page
+is what I check when I want to know what exists, where it lives, and what version is current.
 
 _Last updated: 3 December 2026._
 
-## Public
+## Plugins
 
 | Plugin | Package | What it does | Version | Repository |
 | --- | --- | --- | --- | --- |
 | **B-dsh Skills Browser** | `@ml-hub476/b-dsh-skills-browser` | A **Skills** page in the DSH sidebar: every skill the app can load, with its description, source, file path, and an editor for personal skills. | 0.1.0 | [dsh-b-skills-browser](https://github.com/ML-hub476/dsh-b-skills-browser) |
 | **B-dsh LocalAndOnline model connection** | `@ml-hub476/b-dsh-local-and-online-model-connection` | One install for local GGUF models (download, run, OpenAI-compatible endpoint) and Claude / ChatGPT account sign-in on the Models page. | 0.1.0 | [dsh-b-ai-model-connection](https://github.com/ML-hub476/dsh-b-ai-model-connection) |
 
-
 ## How one of these is installed
 
-They are all **DSH bundles**: a package with a `cordis.patch.yml` that inserts its rows into
-a profile. None is on the npm registry yet, so they are installed from a clone:
+They are all **DSH bundles**: a package with a `cordis.patch.yml` that inserts its rows into a
+profile. None is on the npm registry yet, so they are installed from a clone:
 
 ```bash
 git clone https://github.com/ML-hub476/dsh-b-skills-browser.git ~/dsh-b-skills-browser
@@ -36,22 +34,22 @@ my profile; use your own name if it differs.
 1. Edit [`plugins.json`](plugins.json) — the machine-readable list.
 2. Edit the table above to match.
 3. Run `node check.mjs` to validate the fields, or `node check.mjs --online` to also ping every
-   public repository.
+   repository.
 4. Commit and push.
 
-A plugin joins this page only when its repository exists. Give it a row at the same time as the
-repo, so there is never a link to nothing.
+Only published plugins get a row: a plugin joins this page when its repository exists, so there
+is never a link to nothing.
 
 ## Conventions I follow
 
 - Package names are scoped `@ml-hub476/b-dsh-<name>`; repository names are `dsh-b-<name>`.
 - Each published plugin is an MIT-licensed DSH bundle and has its own README with install steps.
-- A plugin that is not ready to be public stays in the second table, without a link.
+- A plugin is added here at the same time as its repository, so the two never drift apart.
 
 ## Layout
 
 ```
 README.md      this page
-plugins.json   the list, as data (id, name, package, version, status, repo, description)
+plugins.json   the list, as data (id, name, package, version, kind, repo, description)
 check.mjs      validates plugins.json and, with --online, the repository links
 ```

@@ -2,14 +2,13 @@
 // Validate the plugin index.
 //
 //   node check.mjs            check plugins.json fields only
-//   node check.mjs --online   also ping every public repository
+//   node check.mjs --online   also ping every repository
 //
 // Exits non-zero when something is wrong, so it can run in CI later.
 
 import { readFile } from 'node:fs/promises'
 
-const REQUIRED = ['id', 'name', 'package', 'version', 'kind', 'status', 'description']
-const STATUSES = ['public', 'private', 'local']
+const REQUIRED = ['id', 'name', 'package', 'version', 'kind', 'repo', 'description']
 const VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/
 const REPO_URL = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/
 
@@ -28,26 +27,18 @@ for (const [i, p] of plugins.entries()) {
     if (seen.has(p.id)) errors.push(`${at}: duplicate id`)
     seen.add(p.id)
   }
-  if (p?.status && !STATUSES.includes(p.status)) {
-    errors.push(`${at}: status must be one of ${STATUSES.join(', ')}`)
-  }
   if (p?.version && !VERSION.test(p.version)) {
     errors.push(`${at}: version "${p.version}" is not x.y.z`)
   }
-  if (p?.status === 'public' && !REPO_URL.test(p?.repo ?? '')) {
-    errors.push(`${at}: a public plugin needs a GitHub repo URL`)
-  }
-  if (p?.status !== 'public' && p?.repo) {
-    errors.push(`${at}: only public plugins carry a repo link`)
+  if (p?.repo && !REPO_URL.test(p.repo)) {
+    errors.push(`${at}: repo must be a GitHub URL`)
   }
 }
 
-const publicOnes = plugins.filter((p) => p.status === 'public')
-
 if (online) {
-  console.log('Checking public repositories…\n')
+  console.log('Checking repositories…\n')
   const results = await Promise.all(
-    publicOnes.map(async (p) => {
+    plugins.map(async (p) => {
       try {
         const res = await fetch(p.repo, { method: 'HEAD', redirect: 'follow' })
         return [p.id, res.status]
@@ -64,10 +55,7 @@ if (online) {
   console.log('')
 }
 
-const counts = plugins.reduce((acc, p) => ({ ...acc, [p.status]: (acc[p.status] ?? 0) + 1 }), {})
-console.log(
-  `${plugins.length} plugins — ${counts.public ?? 0} public, ${counts.private ?? 0} private, ${counts.local ?? 0} local`,
-)
+console.log(`${plugins.length} public plugins indexed`)
 
 if (errors.length) {
   console.error('')

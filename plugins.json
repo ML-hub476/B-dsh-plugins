@@ -8,7 +8,6 @@
       "package": "@ml-hub476/b-dsh-skills-browser",
       "version": "0.1.0",
       "kind": "bundle",
-      "status": "public",
       "repo": "https://github.com/ML-hub476/dsh-b-skills-browser",
       "description": "A Skills page in the DeepSeek Harness sidebar: every skill the app can load, with its description, source, file path, and an editor for personal skills.",
       "since": "2026-10-26"
@@ -19,32 +18,9 @@
       "package": "@ml-hub476/b-dsh-local-and-online-model-connection",
       "version": "0.1.0",
       "kind": "bundle",
-      "status": "public",
       "repo": "https://github.com/ML-hub476/dsh-b-ai-model-connection",
       "description": "One install for local GGUF models (download, run, OpenAI-compatible endpoint) and Claude / ChatGPT account sign-in on the Models page.",
       "since": "2026-11-01"
-    },
-    {
-      "id": "workspace-guard",
-      "name": "Workspace guard",
-      "package": "@local/dsh-workspace-guard",
-      "version": "1.0.0",
-      "kind": "bundle",
-      "status": "local",
-      "repo": null,
-      "description": "Canonical workspace path resolution and a startup audit for DSH.",
-      "since": "2026-12-02"
-    },
-    {
-      "id": "denobee",
-      "name": "Denobee",
-      "package": "@ml-hub476/b-dsh-agent-design",
-      "version": "0.5.0",
-      "kind": "agent-preset",
-      "status": "private",
-      "repo": null,
-      "description": "A web UI/UX design agent preset that measures before and after every change, edits tokens not page literals, and ships a plain-CSS shadcn/ui kit.",
-      "since": "2026-12-02"
     }
   ]
 }

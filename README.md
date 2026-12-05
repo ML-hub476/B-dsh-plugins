@@ -4,7 +4,7 @@ One index of the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harn
 plugins I have published. Every entry links to the repository that holds its source. This page
 is what I check when I want to know what exists, where it lives, and what version is current.
 
-_Last updated: 3 December 2026._
+_Last updated: 4 December 2026._
 
 ## Plugins
 
@@ -12,6 +12,7 @@ _Last updated: 3 December 2026._
 | --- | --- | --- | --- | --- |
 | **B-dsh Skills Browser** | `@ml-hub476/b-dsh-skills-browser` | A **Skills** page in the DSH sidebar: every skill the app can load, with its description, source, file path, and an editor for personal skills. | 0.1.0 | [dsh-b-skills-browser](https://github.com/ML-hub476/dsh-b-skills-browser) |
 | **B-dsh LocalAndOnline model connection** | `@ml-hub476/b-dsh-local-and-online-model-connection` | One install for local GGUF models (download, run, OpenAI-compatible endpoint) and Claude / ChatGPT account sign-in on the Models page. | 0.1.0 | [dsh-b-ai-model-connection](https://github.com/ML-hub476/dsh-b-ai-model-connection) |
+| **B-dsh Agent Manager** | `@ml-hub476/b-dsh-agent-manager` | An **Agents** page in the DSH sidebar: every agent preset, which one new tasks use, and each agent's plugins and configuration. Draft. | 0.1.0 | [dsh-b-agent-manager](https://github.com/ML-hub476/dsh-b-agent-manager) |
 
 ## How one of these is installed
 

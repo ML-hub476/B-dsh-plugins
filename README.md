@@ -20,7 +20,7 @@ _Last updated: 8 December 2026._
 Harness reads, so the Plugins page can show and install these by itself:
 
 ```
-https://raw.githubusercontent.com/ML-hub476/dsh-plugins/main/index.json
+https://raw.githubusercontent.com/ML-hub476/B-dsh-plugins/main/index.json
 ```
 
 Settings → Plugins → **Custom plugin indexes** → paste that URL. Each entry then appears in

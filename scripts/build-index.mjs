@@ -1,0 +1,153 @@
+#!/usr/bin/env node
+/**
+ * Build index.json — this repository's DSH plugin-market index (format 1).
+ *
+ *   node scripts/build-index.mjs           rebuild index.json
+ *   node scripts/build-index.mjs --check   build in memory, print a summary, write nothing
+ *
+ * For every source below, the script asks GitHub which commit `main` points at,
+ * reads that commit's package.json and locale files, and pins the commit in the
+ * index. A pinned commit is what makes an install reproducible: DSH installs the
+ * exact code the index names, not whatever `main` holds later.
+ *
+ * Needs network. api.github.com allows 60 unauthenticated requests an hour; one
+ * run uses one request per repository.
+ */
+
+import { writeFile } from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const OUT = path.join(ROOT, 'index.json')
+const CHECK_ONLY = process.argv.includes('--check')
+const OWNER = 'ML-hub476'
+
+/**
+ * One row per published bundle, in the order DSH lists them.
+ * `dir` is the package directory inside the repository ('' = repository root).
+ * `category` and `labels` must be declared in INDEX.metadata below.
+ */
+const SOURCES = [
+  { repo: 'dsh-b-skills-browser', dir: '', category: 'ui' },
+  { repo: 'dsh-b-ai-model-connection', dir: 'packages/b-dsh-local-and-online-model-connection', category: 'model' },
+  { repo: 'dsh-b-agent-manager', dir: '', category: 'ui', labels: ['draft'] },
+]
+
+const INDEX = {
+  format: 1,
+  title: { en: 'b-plugins', zh: 'b-plugins' },
+  description: {
+    en: "Bing's published DeepSeek Harness plugins: the Skills browser, the local/online model connection, and the agent manager.",
+    zh: 'Bing 已发布的 DeepSeek Harness 插件：技能浏览器、本地与在线模型连接、智能体管理。',
+  },
+  metadata: {
+    categories: {
+      ui: { title: { en: 'Interface', zh: '界面' } },
+      model: { title: { en: 'Models & accounts', zh: '模型与账号' } },
+    },
+    labels: {
+      draft: { title: { en: 'Draft', zh: '草稿' } },
+    },
+  },
+}
+
+async function github(pathname) {
+  const url = `https://api.github.com/${pathname}`
+  const response = await fetch(url, { headers: { accept: 'application/vnd.github+json' } })
+  if (!response.ok) throw new Error(`${url} -> ${response.status}`)
+  return response.json()
+}
+
+async function rawFile(repo, commit, file) {
+  const url = `https://raw.githubusercontent.com/${repo}/${commit}/${file}`
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`${url} -> ${response.status}`)
+  return response.text()
+}
+
+async function locale(repo, commit, dir, language) {
+  try {
+    const text = await rawFile(repo, commit, `${dir ? `${dir}/` : ''}locale/${language}.json`)
+    return JSON.parse(text).meta ?? {}
+  } catch {
+    return {}
+  }
+}
+
+function authorName(author) {
+  if (typeof author === 'string') return author
+  if (author && typeof author.name === 'string') return author.name
+  return undefined
+}
+
+function iconUrl(repo, commit, dir) {
+  return `https://raw.githubusercontent.com/${repo}/${commit}/${dir ? `${dir}/` : ''}icon.svg`
+}
+
+async function buildPlugin(source) {
+  const { repo, dir = '', category, labels = [] } = source
+  const { sha, date } = await github(`repos/${OWNER}/${repo}/commits/main`).then((commit) => ({
+    sha: commit.sha,
+    date: commit.commit.committer.date,
+  }))
+  const pkg = JSON.parse(await rawFile(`${OWNER}/${repo}`, sha, `${dir ? `${dir}/` : ''}package.json`))
+
+  if (!pkg.dsh?.bundle?.patch) throw new Error(`${pkg.name}: package.json has no dsh.bundle.patch`)
+  if (pkg.private === true) throw new Error(`${pkg.name}: package.json is private and cannot be installed`)
+
+  const en = await locale(`${OWNER}/${repo}`, sha, dir, 'en')
+  const zh = await locale(`${OWNER}/${repo}`, sha, dir, 'zh')
+  const title = en.title ?? pkg.description
+  if (!title) throw new Error(`${pkg.name}: no title in locale/en.json or package.json`)
+
+  const repositoryUrl = `https://github.com/${OWNER}/${repo}`
+  return {
+    name: pkg.name,
+    title: { en: title, zh: zh.title ?? title },
+    description: { en: en.description ?? pkg.description, zh: zh.description ?? en.description ?? pkg.description },
+    icon: iconUrl(`${OWNER}/${repo}`, sha, dir),
+    author: authorName(pkg.author),
+    homepage: dir ? `${repositoryUrl}/tree/main/${dir}` : repositoryUrl,
+    repository: { url: repositoryUrl, ...(dir ? { directory: dir } : {}) },
+    metadata: { category, keywords: pkg.keywords ?? [], labels },
+    versions: [
+      {
+        version: pkg.version,
+        publishTimestamp: Math.floor(Date.parse(date) / 1000),
+        source: {
+          type: 'git',
+          url: repositoryUrl,
+          commit: sha,
+          ...(dir ? { path: dir } : {}),
+        },
+        engines: pkg.engines?.dsh ? { dsh: pkg.engines.dsh } : {},
+      },
+    ],
+  }
+}
+
+const plugins = []
+for (const source of SOURCES) {
+  const plugin = await buildPlugin(source)
+  plugins.push(plugin)
+  console.log(`  ${plugin.name} ${plugin.versions[0].version}  ${plugin.versions[0].source.commit.slice(0, 7)}`)
+}
+
+const index = { ...INDEX, plugins }
+const text = `${JSON.stringify(index, null, 2)}\n`
+
+for (const plugin of plugins) {
+  const ids = [plugin.metadata.category, ...plugin.metadata.labels].filter(Boolean)
+  for (const id of ids) {
+    const declared = plugin.metadata.labels.includes(id) ? INDEX.metadata.labels : INDEX.metadata.categories
+    if (!declared[id]) throw new Error(`${plugin.name}: "${id}" is not declared in INDEX.metadata`)
+  }
+}
+
+if (CHECK_ONLY) {
+  console.log(`\n${plugins.length} plugins would be indexed.`)
+} else {
+  await writeFile(OUT, text)
+  console.log(`\nWrote ${path.relative(ROOT, OUT)} — ${plugins.length} plugins.`)
+}

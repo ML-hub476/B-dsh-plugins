@@ -1,0 +1,167 @@
+{
+  "format": 1,
+  "title": {
+    "en": "b-plugins",
+    "zh": "b-plugins"
+  },
+  "description": {
+    "en": "Bing's published DeepSeek Harness plugins: the Skills browser, the local/online model connection, and the agent manager.",
+    "zh": "Bing 已发布的 DeepSeek Harness 插件：技能浏览器、本地与在线模型连接、智能体管理。"
+  },
+  "metadata": {
+    "categories": {
+      "ui": {
+        "title": {
+          "en": "Interface",
+          "zh": "界面"
+        }
+      },
+      "model": {
+        "title": {
+          "en": "Models & accounts",
+          "zh": "模型与账号"
+        }
+      }
+    },
+    "labels": {
+      "draft": {
+        "title": {
+          "en": "Draft",
+          "zh": "草稿"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "@ml-hub476/b-dsh-skills-browser",
+      "title": {
+        "en": "Skills browser",
+        "zh": "技能浏览器"
+      },
+      "description": {
+        "en": "A Skills entry in the sidebar that lists every installed skill with its description, source, and file path.",
+        "zh": "侧边栏中的“技能”入口，列出每个已安装技能的描述、来源和文件路径。"
+      },
+      "icon": "https://raw.githubusercontent.com/ML-hub476/dsh-b-skills-browser/ba7b0f63db17a15f83edb2f175da26286159fba1/icon.svg",
+      "author": "Bing Dai",
+      "homepage": "https://github.com/ML-hub476/dsh-b-skills-browser",
+      "repository": {
+        "url": "https://github.com/ML-hub476/dsh-b-skills-browser"
+      },
+      "metadata": {
+        "category": "ui",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "skills",
+          "inventory",
+          "browser"
+        ],
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796349122,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ML-hub476/dsh-b-skills-browser",
+            "commit": "ba7b0f63db17a15f83edb2f175da26286159fba1"
+          },
+          "engines": {}
+        }
+      ]
+    },
+    {
+      "name": "@ml-hub476/b-dsh-local-and-online-model-connection",
+      "title": {
+        "en": "B-dsh-LocalAndOnline-model-connection",
+        "zh": "B-dsh-LocalAndOnline-model-connection"
+      },
+      "description": {
+        "en": "Installs B-1001 (local engine), B-1002 (local-models card), and B-1003 (Claude/ChatGPT sign-in) together, as one plugin.",
+        "zh": "一次性安装 B-1001（本地引擎）、B-1002（本地模型卡片）与 B-1003（Claude / ChatGPT 登录）。"
+      },
+      "icon": "https://raw.githubusercontent.com/ML-hub476/dsh-b-ai-model-connection/1ac93ce35daae400f3be32c9c93b33f5fe811fd7/packages/b-dsh-local-and-online-model-connection/icon.svg",
+      "author": "Bing Dai",
+      "homepage": "https://github.com/ML-hub476/dsh-b-ai-model-connection/tree/main/packages/b-dsh-local-and-online-model-connection",
+      "repository": {
+        "url": "https://github.com/ML-hub476/dsh-b-ai-model-connection",
+        "directory": "packages/b-dsh-local-and-online-model-connection"
+      },
+      "metadata": {
+        "category": "model",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "local-models",
+          "claude",
+          "chatgpt",
+          "oauth",
+          "bundle",
+          "b-dsh"
+        ],
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1793516316,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ML-hub476/dsh-b-ai-model-connection",
+            "commit": "1ac93ce35daae400f3be32c9c93b33f5fe811fd7",
+            "path": "packages/b-dsh-local-and-online-model-connection"
+          },
+          "engines": {}
+        }
+      ]
+    },
+    {
+      "name": "@ml-hub476/b-dsh-agent-manager",
+      "title": {
+        "en": "Agent manager",
+        "zh": "智能体管理"
+      },
+      "description": {
+        "en": "An Agents entry in the sidebar: every agent preset, which one new tasks use, what each agent is made of, and the MCP servers they can reach.",
+        "zh": "侧边栏中的“智能体”入口：列出每个 Agent 预设、新任务默认使用哪一个、每个智能体由哪些插件组成，以及它们能用的 MCP 服务器。"
+      },
+      "icon": "https://raw.githubusercontent.com/ML-hub476/dsh-b-agent-manager/69b3d192c7da58d67b2dd36ba40a91ca84dfbdb6/icon.svg",
+      "author": "Bing Dai",
+      "homepage": "https://github.com/ML-hub476/dsh-b-agent-manager",
+      "repository": {
+        "url": "https://github.com/ML-hub476/dsh-b-agent-manager"
+      },
+      "metadata": {
+        "category": "ui",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "agents",
+          "agent-preset",
+          "manager"
+        ],
+        "labels": [
+          "draft"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1796524535,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ML-hub476/dsh-b-agent-manager",
+            "commit": "69b3d192c7da58d67b2dd36ba40a91ca84dfbdb6"
+          },
+          "engines": {}
+        }
+      ]
+    }
+  ]
+}

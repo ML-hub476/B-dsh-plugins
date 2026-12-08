@@ -4,7 +4,7 @@ One index of the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harn
 plugins I have published. Every entry links to the repository that holds its source. This page
 is what I check when I want to know what exists, where it lives, and what version is current.
 
-_Last updated: 4 December 2026._
+_Last updated: 8 December 2026._
 
 ## Plugins
 
@@ -12,12 +12,29 @@ _Last updated: 4 December 2026._
 | --- | --- | --- | --- | --- |
 | **B-dsh Skills Browser** | `@ml-hub476/b-dsh-skills-browser` | A **Skills** page in the DSH sidebar: every skill the app can load, with its description, source, file path, and an editor for personal skills. | 0.1.0 | [dsh-b-skills-browser](https://github.com/ML-hub476/dsh-b-skills-browser) |
 | **B-dsh LocalAndOnline model connection** | `@ml-hub476/b-dsh-local-and-online-model-connection` | One install for local GGUF models (download, run, OpenAI-compatible endpoint) and Claude / ChatGPT account sign-in on the Models page. | 0.1.0 | [dsh-b-ai-model-connection](https://github.com/ML-hub476/dsh-b-ai-model-connection) |
-| **B-dsh Agent Manager** | `@ml-hub476/b-dsh-agent-manager` | An **Agents** page in the DSH sidebar: every agent preset, which one new tasks use, and each agent's plugins and configuration. Draft. | 0.1.0 | [dsh-b-agent-manager](https://github.com/ML-hub476/dsh-b-agent-manager) |
+| **B-dsh Agent Manager** | `@ml-hub476/b-dsh-agent-manager` | An **Agents** page in the DSH sidebar: every agent preset, which one new tasks use, each agent's plugins and configuration, and the MCP servers they can reach. Draft. | 0.2.1 | [dsh-b-agent-manager](https://github.com/ML-hub476/dsh-b-agent-manager) |
+
+## Add this index to DSH
+
+[`index.json`](index.json) is the same list in the **plugin market format 1** that DeepSeek
+Harness reads, so the Plugins page can show and install these by itself:
+
+```
+https://raw.githubusercontent.com/ML-hub476/dsh-plugins/main/index.json
+```
+
+Settings → Plugins → **Custom plugin indexes** → paste that URL. Each entry then appears in
+**Discover** with its title, description, icon and version, and installs from the exact commit
+the index names.
+
+`index.json` is generated — do not edit it by hand. See [Keeping this list current](#keeping-this-list-current).
+
 
 ## How one of these is installed
 
 They are all **DSH bundles**: a package with a `cordis.patch.yml` that inserts its rows into a
-profile. None is on the npm registry yet, so they are installed from a clone:
+profile. The quickest route is the index above. Without it, install from a clone — none is on
+the npm registry yet:
 
 ```bash
 git clone https://github.com/ML-hub476/dsh-b-skills-browser.git ~/dsh-b-skills-browser
@@ -32,11 +49,13 @@ my profile; use your own name if it differs.
 
 ## Keeping this list current
 
-1. Edit [`plugins.json`](plugins.json) — the machine-readable list.
-2. Edit the table above to match.
-3. Run `node check.mjs` to validate the fields, or `node check.mjs --online` to also ping every
-   repository.
-4. Commit and push.
+1. Release the plugin in its own repository first (bump its `version`, commit, push).
+2. Run `node scripts/build-index.mjs`. It asks GitHub for each repository's current commit and
+   version, rewrites [`index.json`](index.json), and pins every entry to that commit.
+3. Edit [`plugins.json`](plugins.json) and the table above to match.
+4. Run `node check.mjs` to validate the human list, or `node check.mjs --online` to also ping
+   every repository.
+5. Commit and push.
 
 Only published plugins get a row: a plugin joins this page when its repository exists, so there
 is never a link to nothing.
@@ -50,7 +69,9 @@ is never a link to nothing.
 ## Layout
 
 ```
-README.md      this page
-plugins.json   the list, as data (id, name, package, version, kind, repo, description)
-check.mjs      validates plugins.json and, with --online, the repository links
+README.md               this page
+index.json              the DSH plugin-market index, generated
+scripts/build-index.mjs rebuilds index.json from the plugin repositories
+plugins.json            the same list as a short human table (ids, names, versions)
+check.mjs               validates plugins.json and, with --online, the repository links
 ```

@@ -53,8 +53,8 @@ my profile; use your own name if it differs.
 2. Run `node scripts/build-index.mjs`. It asks GitHub for each repository's current commit and
    version, rewrites [`index.json`](index.json), and pins every entry to that commit.
 3. Edit [`plugins.json`](plugins.json) and the table above to match.
-4. Run `node check.mjs` to validate the human list, or `node check.mjs --online` to also ping
-   every repository.
+4. Run `node check.mjs` to validate both lists and that they agree, or
+   `node check.mjs --online` to also ping every repository.
 5. Commit and push.
 
 Only published plugins get a row: a plugin joins this page when its repository exists, so there

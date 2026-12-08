@@ -55,7 +55,39 @@ if (online) {
   console.log('')
 }
 
+// index.json is the copy DeepSeek Harness reads. It is generated, but a stale or
+// hand-edited copy would make the Plugins page disagree with this page, so the
+// two lists must name the same packages and versions.
+const index = JSON.parse(await readFile(new URL('./index.json', import.meta.url), 'utf8'))
+const indexed = index.plugins ?? []
+if (index.format !== 1) errors.push('index.json: format must be 1')
+
+for (const [i, plugin] of indexed.entries()) {
+  const at = `index.json plugins[${i}] (${plugin?.name})`
+  const listed = plugins.find((p) => p.package === plugin?.name)
+  if (!listed) {
+    errors.push(`${at}: not listed in plugins.json`)
+    continue
+  }
+  const version = plugin.versions?.[0]?.version
+  if (version !== listed.version) {
+    errors.push(`${at}: index says ${version}, plugins.json says ${listed.version}`)
+  }
+  const commit = plugin.versions?.[0]?.source?.commit
+  if (!/^[0-9a-f]{40}$/u.test(commit ?? '')) {
+    errors.push(`${at}: source.commit must be a lowercase 40-hex-digit commit`)
+  }
+}
+
+for (const plugin of plugins) {
+  if (!indexed.some((entry) => entry?.name === plugin.package)) {
+    errors.push(`plugins.json (${plugin.id}): missing from index.json — run scripts/build-index.mjs`)
+  }
+}
+
 console.log(`${plugins.length} public plugins indexed`)
+console.log(`${indexed.length} plugins in index.json`)
+
 
 if (errors.length) {
   console.error('')
@@ -64,4 +96,4 @@ if (errors.length) {
   process.exit(1)
 }
 
-console.log('plugins.json is valid.')
+console.log('plugins.json and index.json are valid.')

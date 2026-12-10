@@ -27,20 +27,22 @@ const OWNER = 'ML-hub476'
  * One row per published bundle, in the order DSH lists them.
  * `dir` is the package directory inside the repository ('' = repository root).
  * `category` and `labels` must be declared in INDEX.metadata below.
+ * Agents: the category (group) of a NEW plugin is Bing's decision — ask him, never guess.
  */
 const SOURCES = [
   { repo: 'dsh-b-skills-browser', dir: '', category: 'ui' },
   { repo: 'dsh-b-ai-model-connection', dir: 'packages/b-dsh-local-and-online-model-connection', category: 'model' },
   { repo: 'dsh-b-agent-manager', dir: '', category: 'ui', labels: ['draft'] },
   { repo: 'dsh-b-model-viewer', dir: '', category: 'ui' },
+  { repo: 'dsh-b-workspace-organizer', dir: '', category: 'ui' },
 ]
 
 const INDEX = {
   format: 1,
   title: { en: 'b-plugins', zh: 'b-plugins' },
   description: {
-    en: "Bing's published DeepSeek Harness plugins: the Skills browser, the local/online model connection, the agent manager, and the model viewer.",
-    zh: 'Bing 已发布的 DeepSeek Harness 插件：技能浏览器、本地与在线模型连接、智能体管理、模型对比。',
+    en: "Bing's published DeepSeek Harness plugins: the Skills browser, the local/online model connection, the agent manager, the model viewer, and the workspace organizer.",
+    zh: 'Bing 已发布的 DeepSeek Harness 插件：技能浏览器、本地与在线模型连接、智能体管理、模型对比、工作区整理。',
   },
   metadata: {
     categories: {

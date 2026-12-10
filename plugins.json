@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "owner": "ML-hub476",
   "plugins": [
     {
@@ -41,6 +41,16 @@
       "repo": "https://github.com/ML-hub476/dsh-b-model-viewer",
       "description": "A Models page in the DeepSeek Harness sidebar: foldable bar charts per benchmark, context and API price comparison, and a cost calculator.",
       "since": "2026-12-07"
+    },
+    {
+      "id": "workspace-organizer",
+      "name": "B-dsh Workspace Organizer",
+      "package": "@ml-hub476/b-dsh-workspace-organizer",
+      "version": "0.2.0",
+      "kind": "bundle",
+      "repo": "https://github.com/ML-hub476/dsh-b-workspace-organizer",
+      "description": "A foldable Workspaces section with your own nested folders, git status and Update / Commit / Push for every workspace, and a right-sidebar Git changes page for the open session.",
+      "since": "2026-12-10"
     }
   ]
 }

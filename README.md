@@ -4,7 +4,7 @@ One index of the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harn
 plugins I have published. Every entry links to the repository that holds its source. This page
 is what I check when I want to know what exists, where it lives, and what version is current.
 
-_Last updated: 9 December 2026._
+_Last updated: 10 December 2026._
 
 ## Plugins
 
@@ -14,6 +14,7 @@ _Last updated: 9 December 2026._
 | **B-dsh LocalAndOnline model connection** | `@ml-hub476/b-dsh-local-and-online-model-connection` | One install for local GGUF models (download, run, OpenAI-compatible endpoint) and Claude / ChatGPT account sign-in on the Models page. | 0.1.0 | [dsh-b-ai-model-connection](https://github.com/ML-hub476/dsh-b-ai-model-connection) |
 | **B-dsh Agent Manager** | `@ml-hub476/b-dsh-agent-manager` | An **Agents** page in the DSH sidebar: every agent preset, which one new tasks use, each agent's plugins and configuration, and the MCP servers they can reach. Draft. | 0.2.1 | [dsh-b-agent-manager](https://github.com/ML-hub476/dsh-b-agent-manager) |
 | **B-dsh Model Viewer** | `@ml-hub476/b-dsh-model-viewer` | A **Models** page in the DSH sidebar: foldable bar charts per benchmark, API prices, context sizes, and a cost calculator. | 0.1.0 | [dsh-b-model-viewer](https://github.com/ML-hub476/dsh-b-model-viewer) |
+| **B-dsh Workspace Organizer** | `@ml-hub476/b-dsh-workspace-organizer` | Fold the **Workspaces** section, sort workspaces into your own nested folders, see each workspace's git state, and Update / Commit / Push; plus a **Git changes** page in the right sidebar for the open session. | 0.2.0 | [dsh-b-workspace-organizer](https://github.com/ML-hub476/dsh-b-workspace-organizer) |
 
 ## Add this index to DSH
 
@@ -50,6 +51,8 @@ my profile; use your own name if it differs.
 ## Keeping this list current
 
 1. Release the plugin in its own repository first (bump its `version`, commit, push).
+   **New plugin? Ask Bing which group (category) it belongs to before adding it** — never guess.
+   The groups are declared in `scripts/build-index.mjs` (`INDEX.metadata.categories`).
 2. Run `node scripts/build-index.mjs`. It asks GitHub for each repository's current commit and
    version, rewrites [`index.json`](index.json), and pins every entry to that commit.
 3. Edit [`plugins.json`](plugins.json) and the table above to match.

@@ -84,7 +84,7 @@
         "en": "Installs B-1001 (local engine), B-1002 (local-models card), and B-1003 (Claude/ChatGPT sign-in) together, as one plugin.",
         "zh": "一次性安装 B-1001（本地引擎）、B-1002（本地模型卡片）与 B-1003（Claude / ChatGPT 登录）。"
       },
-      "icon": "https://raw.githubusercontent.com/ML-hub476/dsh-b-ai-model-connection/1ac93ce35daae400f3be32c9c93b33f5fe811fd7/packages/b-dsh-local-and-online-model-connection/icon.svg",
+      "icon": "https://raw.githubusercontent.com/ML-hub476/dsh-b-ai-model-connection/b712d28f3c12473511e686cb3b108ac31fe50206/packages/b-dsh-local-and-online-model-connection/icon.svg",
       "author": "Bing Dai",
       "homepage": "https://github.com/ML-hub476/dsh-b-ai-model-connection/tree/main/packages/b-dsh-local-and-online-model-connection",
       "repository": {
@@ -109,11 +109,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1793516316,
+          "publishTimestamp": 1796882867,
           "source": {
             "type": "git",
             "url": "https://github.com/ML-hub476/dsh-b-ai-model-connection",
-            "commit": "1ac93ce35daae400f3be32c9c93b33f5fe811fd7",
+            "commit": "b712d28f3c12473511e686cb3b108ac31fe50206",
             "path": "packages/b-dsh-local-and-online-model-connection"
           },
           "engines": {}

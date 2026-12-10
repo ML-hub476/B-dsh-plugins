@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "owner": "ML-hub476",
   "plugins": [
     {
@@ -31,6 +31,16 @@
       "repo": "https://github.com/ML-hub476/dsh-b-agent-manager",
       "description": "An Agents page in the DeepSeek Harness sidebar: every agent preset, the new-task default, each agent's plugins and configuration, and its MCP servers. Draft.",
       "since": "2026-12-04"
+    },
+    {
+      "id": "model-viewer",
+      "name": "B-dsh Model Viewer",
+      "package": "@ml-hub476/b-dsh-model-viewer",
+      "version": "0.1.0",
+      "kind": "bundle",
+      "repo": "https://github.com/ML-hub476/dsh-b-model-viewer",
+      "description": "A Models page in the DeepSeek Harness sidebar: foldable bar charts per benchmark, context and API price comparison, and a cost calculator.",
+      "since": "2026-12-07"
     }
   ]
 }

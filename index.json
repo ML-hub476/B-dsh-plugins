@@ -5,8 +5,8 @@
     "zh": "b-plugins"
   },
   "description": {
-    "en": "Bing's published DeepSeek Harness plugins: the Skills browser, the local/online model connection, and the agent manager.",
-    "zh": "Bing 已发布的 DeepSeek Harness 插件：技能浏览器、本地与在线模型连接、智能体管理。"
+    "en": "Bing's published DeepSeek Harness plugins: the Skills browser, the local/online model connection, the agent manager, and the model viewer.",
+    "zh": "Bing 已发布的 DeepSeek Harness 插件：技能浏览器、本地与在线模型连接、智能体管理、模型对比。"
   },
   "metadata": {
     "categories": {
@@ -158,6 +158,48 @@
             "type": "git",
             "url": "https://github.com/ML-hub476/dsh-b-agent-manager",
             "commit": "69b3d192c7da58d67b2dd36ba40a91ca84dfbdb6"
+          },
+          "engines": {}
+        }
+      ]
+    },
+    {
+      "name": "@ml-hub476/b-dsh-model-viewer",
+      "title": {
+        "en": "Model viewer",
+        "zh": "模型对比"
+      },
+      "description": {
+        "en": "A Models entry in the sidebar that compares AI models by benchmark scores, context size, and API price, with a foldable bar chart per benchmark and a cost calculator.",
+        "zh": "侧边栏中的“模型”入口：按基准测试得分、上下文长度和 API 价格对比各大 AI 模型，每个基准测试带可折叠条形图，并附成本计算器。"
+      },
+      "icon": "https://raw.githubusercontent.com/ML-hub476/dsh-b-model-viewer/675f2f48a354788ce982e68ce0026924e51ff727/icon.svg",
+      "author": "Bing Dai",
+      "homepage": "https://github.com/ML-hub476/dsh-b-model-viewer",
+      "repository": {
+        "url": "https://github.com/ML-hub476/dsh-b-model-viewer"
+      },
+      "metadata": {
+        "category": "ui",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "models",
+          "benchmarks",
+          "pricing",
+          "comparison"
+        ],
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796878225,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ML-hub476/dsh-b-model-viewer",
+            "commit": "675f2f48a354788ce982e68ce0026924e51ff727"
           },
           "engines": {}
         }

@@ -65,6 +65,7 @@ is never a link to nothing.
 
 ## Conventions I follow
 
+- **Standing rule: every public plugin I create gets an entry here**, so I can find them all in one place.
 - Package names are scoped `@ml-hub476/b-dsh-<name>`; repository names are `dsh-b-<name>`.
 - Each published plugin is an MIT-licensed DSH bundle and has its own README with install steps.
 - A plugin is added here at the same time as its repository, so the two never drift apart.

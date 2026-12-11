@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "owner": "ML-hub476",
   "plugins": [
     {
@@ -46,10 +46,10 @@
       "id": "workspace-organizer",
       "name": "B-dsh Workspace Organizer",
       "package": "@ml-hub476/b-dsh-workspace-organizer",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "kind": "bundle",
       "repo": "https://github.com/ML-hub476/dsh-b-workspace-organizer",
-      "description": "A foldable Workspaces section with your own nested folders, git status and Update / Commit / Push for every workspace, and a right-sidebar Git changes page for the open session.",
+      "description": "A foldable Workspaces section with your own nested folders, git status and Update / Commit / Push for every workspace, and a right-sidebar Git changes page that compares this computer with GitHub's main (folder tree, old-vs-new code, open in Finder / VS Code).",
       "since": "2026-12-10"
     }
   ]

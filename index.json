@@ -215,7 +215,7 @@
         "en": "Fold the Workspaces section, sort workspaces into your own nested folders, and see each workspace's git state at a glance: up to date, update available, uncommitted changes or unpushed commits. Update, Commit and Push from the status chip or the workspace menu. Pulls are fast-forward only and pushes are never forced.",
         "zh": "可以收起整个“工作区”区块，把工作区放进你自己建的多层文件夹，并一眼看到每个工作区的 git 状态：已是最新、可以更新、有未提交的改动或未推送的提交。在状态标记或工作区菜单里就能更新、提交、推送。更新只做快进，推送从不强制。"
       },
-      "icon": "https://raw.githubusercontent.com/ML-hub476/dsh-b-workspace-organizer/eb574aa7235e136a931b44ed6871aacb20950836/icon.svg",
+      "icon": "https://raw.githubusercontent.com/ML-hub476/dsh-b-workspace-organizer/d4036db4884d1f63d4370f774fdfad07724ca6cc/icon.svg",
       "author": "Bing Dai",
       "homepage": "https://github.com/ML-hub476/dsh-b-workspace-organizer",
       "repository": {
@@ -236,12 +236,12 @@
       },
       "versions": [
         {
-          "version": "0.2.0",
-          "publishTimestamp": 1796940661,
+          "version": "0.3.0",
+          "publishTimestamp": 1797017126,
           "source": {
             "type": "git",
             "url": "https://github.com/ML-hub476/dsh-b-workspace-organizer",
-            "commit": "eb574aa7235e136a931b44ed6871aacb20950836"
+            "commit": "d4036db4884d1f63d4370f774fdfad07724ca6cc"
           },
           "engines": {
             "dsh": ">=0.2.2-0 <0.3.0"

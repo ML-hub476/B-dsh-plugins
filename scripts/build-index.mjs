@@ -10,11 +10,15 @@
  * index. A pinned commit is what makes an install reproducible: DSH installs the
  * exact code the index names, not whatever `main` holds later.
  *
- * Needs network. api.github.com allows 60 unauthenticated requests an hour; one
- * run uses one request per repository.
+ * When a plugin's version moved, the script also updates `plugins.json` and the
+ * README table so the three lists never drift apart (check.mjs enforces that).
+ *
+ * Needs network. Set GITHUB_TOKEN (the CI workflow does) to authenticate the
+ * api.github.com requests; unauthenticated they are limited to 60/hour per IP,
+ * which shared CI runners can exhaust.
  */
 
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -57,7 +61,9 @@ const INDEX = {
 
 async function github(pathname) {
   const url = `https://api.github.com/${pathname}`
-  const response = await fetch(url, { headers: { accept: 'application/vnd.github+json' } })
+  const headers = { accept: 'application/vnd.github+json' }
+  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+  const response = await fetch(url, { headers })
   if (!response.ok) throw new Error(`${url} -> ${response.status}`)
   return response.json()
 }
@@ -153,4 +159,35 @@ if (CHECK_ONLY) {
 } else {
   await writeFile(OUT, text)
   console.log(`\nWrote ${path.relative(ROOT, OUT)} — ${plugins.length} plugins.`)
+
+  // Keep the human-readable copies in step: plugins.json and the README table
+  // repeat each version. Rewrite them only when a version moved, so the daily
+  // rebuild leaves the repository untouched when nothing was released.
+  const listPath = path.join(ROOT, 'plugins.json')
+  const readmePath = path.join(ROOT, 'README.md')
+  const list = JSON.parse(await readFile(listPath, 'utf8'))
+  const byPackage = new Map(plugins.map((p) => [p.name, p.versions[0].version]))
+  const moved = (list.plugins ?? []).filter((row) => {
+    const version = byPackage.get(row.package)
+    return version !== undefined && version !== row.version
+  })
+  if (moved.length) {
+    let readme = await readFile(readmePath, 'utf8')
+    for (const row of moved) {
+      const version = byPackage.get(row.package)
+      const repo = row.repo.split('/').pop()
+      readme = readme.replace(`| ${row.version} | [${repo}]`, `| ${version} | [${repo}]`)
+      row.version = version
+    }
+    list.updated = new Date().toISOString().slice(0, 10)
+    readme = readme.replace(/^_Last updated: .+\._$/m, `_Last updated: ${readableDate(list.updated)}._`)
+    await writeFile(listPath, `${JSON.stringify(list, null, 2)}\n`)
+    await writeFile(readmePath, readme)
+    console.log(`Synced ${moved.length} version(s) into plugins.json and README (updated ${list.updated}).`)
+  }
+}
+
+function readableDate(iso) {
+  const d = new Date(`${iso}T00:00:00Z`)
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 }

@@ -1,0 +1,53 @@
+# Rebuild the public plugin-market index. DeepSeek Harness reads it straight from
+# this repository (the raw URL), so pushing the regenerated index.json is the
+# publish step.
+#
+#   - Runs on every push to main, and once a day on a schedule: a plugin
+#     repository may have released a new version, which changes nothing here, so
+#     the scheduled run re-reads every repository and pins its current commit.
+#   - scripts/build-index.mjs updates index.json and, when a version moved,
+#     plugins.json and the README table; check.mjs then proves the lists agree.
+#   - GITHUB_TOKEN is passed to the build so its api.github.com requests are
+#     authenticated (the unauthenticated 60/hour/IP limit is not reliable on
+#     shared runners).
+name: rebuild-plugin-index
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'   # daily, 03:17 UTC
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Rebuild index.json from the plugin repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build-index.mjs
+
+      - name: Validate index.json, plugins.json and the repository links
+        run: node check.mjs --online
+
+      - name: Commit when something changed
+        run: |
+          if git diff --quiet; then
+            echo "nothing changed — no commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: regenerate plugin index"
+          git push

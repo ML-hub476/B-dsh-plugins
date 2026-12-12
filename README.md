@@ -50,15 +50,21 @@ my profile; use your own name if it differs.
 
 ## Keeping this list current
 
+A GitHub Action (`.github/workflows/index.yml`) keeps it current, so a release needs no hand
+steps here:
+
 1. Release the plugin in its own repository first (bump its `version`, commit, push).
    **New plugin? Ask Bing which group (category) it belongs to before adding it** — never guess.
    The groups are declared in `scripts/build-index.mjs` (`INDEX.metadata.categories`).
-2. Run `node scripts/build-index.mjs`. It asks GitHub for each repository's current commit and
-   version, rewrites [`index.json`](index.json), and pins every entry to that commit.
-3. Edit [`plugins.json`](plugins.json) and the table above to match.
-4. Run `node check.mjs` to validate both lists and that they agree, or
-   `node check.mjs --online` to also ping every repository.
-5. Commit and push.
+2. The workflow rebuilds [`index.json`](index.json) on every push to this repository, and once
+   a day on a schedule — a release in a plugin repository changes nothing here, so the scheduled
+   run re-reads each repository and pins its new commit. When a version moved it also updates
+   [`plugins.json`](plugins.json) and the table above, validates everything with `check.mjs`,
+   and commits the result.
+3. To force it sooner: Actions → rebuild-plugin-index → Run workflow.
+
+For a local run, `node scripts/build-index.mjs` rebuilds the index and syncs the other two
+lists; `node check.mjs --online` validates them.
 
 Only published plugins get a row: a plugin joins this page when its repository exists, so there
 is never a link to nothing.

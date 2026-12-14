@@ -50,18 +50,41 @@ my profile; use your own name if it differs.
 
 ## Keeping this list current
 
-A GitHub Action (`.github/workflows/index.yml`) keeps it current, so a release needs no hand
-steps here:
+The index is a **snapshot**: DSH's format needs the exact version and commit of every plugin,
+so it cannot follow a plugin's `main` by itself. A GitHub Action (`.github/workflows/index.yml`)
+re-takes the snapshot, and every plugin repository is **linked** to it, so a release needs no
+hand steps here:
 
 1. Release the plugin in its own repository first (bump its `version`, commit, push).
    **New plugin? Ask Bing which group (category) it belongs to before adding it** — never guess.
    The groups are declared in `scripts/build-index.mjs` (`INDEX.metadata.categories`).
-2. The workflow rebuilds [`index.json`](index.json) on every push to this repository, and once
-   a day on a schedule — a release in a plugin repository changes nothing here, so the scheduled
-   run re-reads each repository and pins its new commit. When a version moved it also updates
-   [`plugins.json`](plugins.json) and the table above, validates everything with `check.mjs`,
-   and commits the result.
-3. To force it sooner: Actions → rebuild-plugin-index → Run workflow.
+2. The push starts the plugin repository's `notify-index.yml` workflow, which tells this
+   repository "my main changed". The rebuild runs at once, pins the new commit in
+   [`index.json`](index.json), updates [`plugins.json`](plugins.json) and the table above when a
+   version moved, validates everything with `check.mjs`, and commits the result. Discover
+   shows **Update** about a minute after the release (press its refresh button; DSH otherwise
+   keeps an index for 10 minutes).
+3. Safety net: the rebuild also runs on every push here and every 6 hours. To force it now:
+   Actions → rebuild-plugin-index → Run workflow, or `gh workflow run index.yml -R ML-hub476/B-dsh-plugins`.
+
+### Linking a plugin repository
+
+`node scripts/link-plugin-repos.mjs` reports which repositories are linked;
+`--apply` links the rest. It copies [`templates/notify-index.yml`](templates/notify-index.yml)
+into each repository listed in `plugins.json` and stores the secret `INDEX_DISPATCH_TOKEN` there.
+**Run it again whenever a plugin is added.**
+
+The secret is a fine-grained GitHub token that can only poke this repository: GitHub →
+Settings → Developer settings → Fine-grained tokens → repository access *Only*
+`ML-hub476/B-dsh-plugins`, permission **Contents: Read and write**. Then:
+
+```bash
+read -rs INDEX_DISPATCH_TOKEN && export INDEX_DISPATCH_TOKEN   # paste the token, press Enter
+node scripts/link-plugin-repos.mjs --apply
+```
+
+When the token expires, make a new one and run the same two lines. Until then, and for any
+repository without the secret, the 6-hourly run still catches every release.
 
 For a local run, `node scripts/build-index.mjs` rebuilds the index and syncs the other two
 lists; `node check.mjs --online` validates them.
@@ -82,6 +105,8 @@ is never a link to nothing.
 README.md               this page
 index.json              the DSH plugin-market index, generated
 scripts/build-index.mjs rebuilds index.json from the plugin repositories
+scripts/link-plugin-repos.mjs  links each plugin repository to this index
+templates/notify-index.yml     the workflow that script installs in each plugin repository
 plugins.json            the same list as a short human table (ids, names, versions)
 check.mjs               validates plugins.json and, with --online, the repository links
 ```

@@ -1,0 +1,36 @@
+# Tell Bing's plugin index (ML-hub476/B-dsh-plugins) that this repository's main
+# changed, so the index re-pins this plugin's newest commit and DeepSeek Harness's
+# Discover tab offers the update about a minute later.
+#
+# Installed and kept in step by B-dsh-plugins/scripts/link-plugin-repos.mjs:
+# edit the copy in B-dsh-plugins/templates/, then run that script again.
+#
+# Needs the repository secret INDEX_DISPATCH_TOKEN: a fine-grained GitHub token
+# that may write "Contents" of ML-hub476/B-dsh-plugins and nothing else.
+# Without it this run only warns, and the index catches up on its 6-hourly run.
+name: notify-plugin-index
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask B-dsh-plugins to rebuild its index
+        env:
+          GH_TOKEN: ${{ secrets.INDEX_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::INDEX_DISPATCH_TOKEN is not set, so the index was not told. It will catch up on its 6-hourly run."
+            exit 0
+          fi
+          gh api repos/ML-hub476/B-dsh-plugins/dispatches \
+            -f event_type=plugin-updated \
+            -f "client_payload[repo]=${{ github.event.repository.name }}" \
+            -f "client_payload[commit]=${{ github.sha }}"
+          echo "Told B-dsh-plugins: ${{ github.event.repository.name }} main is now ${{ github.sha }}"

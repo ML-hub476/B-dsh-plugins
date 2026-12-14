@@ -2,9 +2,14 @@
 # this repository (the raw URL), so pushing the regenerated index.json is the
 # publish step.
 #
-#   - Runs on every push to main, and once a day on a schedule: a plugin
-#     repository may have released a new version, which changes nothing here, so
-#     the scheduled run re-reads every repository and pins its current commit.
+#   - Runs on every push to main, and whenever a plugin repository says "my main
+#     changed" (a `plugin-updated` repository_dispatch, sent by the
+#     notify-index.yml workflow that scripts/link-plugin-repos.sh installs in
+#     each plugin repository). That is the link: a release shows up in DSH's
+#     Discover tab about a minute later.
+#   - Every 6 hours on a schedule as a safety net, for a repository that is not
+#     linked yet or a notification that failed. GitHub may start scheduled runs
+#     hours late, so the schedule alone is not enough.
 #   - scripts/build-index.mjs updates index.json and, when a version moved,
 #     plugins.json and the README table; check.mjs then proves the lists agree.
 #   - GITHUB_TOKEN is passed to the build so its api.github.com requests are
@@ -14,19 +19,29 @@ name: rebuild-plugin-index
 
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: [plugin-updated]
   schedule:
-    - cron: '17 3 * * *'   # daily, 03:17 UTC
+    - cron: '17 */6 * * *'   # every 6 hours, safety net only
   push:
     branches: [main]
 
 permissions:
   contents: write
 
+# Two plugins released at once must not race each other's commit.
+concurrency:
+  group: rebuild-plugin-index
+  cancel-in-progress: false
+
 jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Say what started this run
+        run: echo "event=${{ github.event_name }} repo=${{ github.event.client_payload.repo || '-' }} commit=${{ github.event.client_payload.commit || '-' }}"
 
       - uses: actions/setup-node@v4
         with:
@@ -49,5 +64,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "chore: regenerate plugin index"
+          git commit -m "chore: regenerate plugin index${{ github.event.client_payload.repo && format(' ({0})', github.event.client_payload.repo) || '' }}"
+          # Someone may have pushed while this run worked; put our commit on top.
+          git pull --rebase -q
           git push

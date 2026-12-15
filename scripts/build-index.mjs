@@ -38,14 +38,14 @@ const SOURCES = [
   { repo: 'dsh-b-ai-model-connection', dir: 'packages/b-dsh-local-and-online-model-connection', category: 'model' },
   { repo: 'dsh-b-agent-manager', dir: '', category: 'ui', labels: ['draft'] },
   { repo: 'dsh-b-model-viewer', dir: '', category: 'ui' },
-  { repo: 'dsh-b-workspace-organizer', dir: '', category: 'ui' },
+  { repo: 'dsh-b-workspace-enhancer', dir: '', category: 'ui' },
 ]
 
 const INDEX = {
   format: 1,
   title: { en: 'b-plugins', zh: 'b-plugins' },
   description: {
-    en: "Bing's published DeepSeek Harness plugins: the Skills browser, the local/online model connection, the agent manager, the model viewer, and the workspace organizer.",
+    en: "Bing's published DeepSeek Harness plugins: the Skills browser, the local/online model connection, the agent manager, the model viewer, and the workspace enhancer.",
     zh: 'Bing 已发布的 DeepSeek Harness 插件：技能浏览器、本地与在线模型连接、智能体管理、模型对比、工作区整理。',
   },
   metadata: {

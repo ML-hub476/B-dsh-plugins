@@ -212,10 +212,10 @@
         "zh": "B-dsh 工作区增强"
       },
       "description": {
-        "en": "Adds git to DSH's Workspaces list: a status chip on every workspace, Update / Commit / Push, and a Git changes page in the right sidebar that compares this computer with GitHub's main — a folder tree of what differs, old-vs-new code, and open in Finder or VS Code. Pulls are fast-forward only and pushes are never forced.",
-        "zh": "为 DSH 的“工作区”列表加上 git：每个工作区一个状态标记，可更新、提交、推送；右侧栏的“Git 改动”页把本机与 GitHub 主分支逐文件对比——文件夹树、新旧代码对照，并可用访达或 VS Code 打开。更新只做快进，推送从不强制。"
+        "en": "Adds git to DSH's Workspaces list: a status chip on every workspace, Update / Commit / Push, and a Git changes page in the right sidebar that compares this computer with GitHub's main — a folder tree of what differs, old-vs-new code, and open in Finder or VS Code. Pulls are fast-forward only and pushes are never forced. A Workspace overview in the Conversation View tabs and the right sidebar shows the open session's workspace git state and this profile's DSH Connectors (official connectors and custom MCP servers).",
+        "zh": "为 DSH 的“工作区”列表加上 git：每个工作区一个状态标记，可更新、提交、推送；右侧栏的“Git 改动”页把本机与 GitHub 主分支逐文件对比——文件夹树、新旧代码对照，并可用访达或 VS Code 打开。更新只做快进，推送从不强制。会话顶部视图标签和右侧栏新增“工作区概览”：显示当前工作区的 Git 状态，以及此配置文件的 DSH 连接器（官方连接器和自定义 MCP 服务器）。"
       },
-      "icon": "https://raw.githubusercontent.com/ML-hub476/dsh-b-workspace-enhancer/569d7f84265aabdb46ebe34ec2ba26cdc4b3a5d1/icon.svg",
+      "icon": "https://raw.githubusercontent.com/ML-hub476/dsh-b-workspace-enhancer/ab1ace41e0169089dc94a8bd8e0219d81aaa9198/icon.svg",
       "author": "Bing Dai",
       "homepage": "https://github.com/ML-hub476/dsh-b-workspace-enhancer",
       "repository": {
@@ -236,12 +236,12 @@
       },
       "versions": [
         {
-          "version": "0.5.0",
-          "publishTimestamp": 1797370133,
+          "version": "0.6.0",
+          "publishTimestamp": 1797400184,
           "source": {
             "type": "git",
             "url": "https://github.com/ML-hub476/dsh-b-workspace-enhancer",
-            "commit": "569d7f84265aabdb46ebe34ec2ba26cdc4b3a5d1"
+            "commit": "ab1ace41e0169089dc94a8bd8e0219d81aaa9198"
           },
           "engines": {
             "dsh": ">=0.2.2-0 <0.4.0"

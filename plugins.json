@@ -46,7 +46,7 @@
       "id": "workspace-enhancer",
       "name": "B-dsh Workspace Enhancer",
       "package": "@ml-hub476/b-dsh-workspace-enhancer",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "kind": "bundle",
       "repo": "https://github.com/ML-hub476/dsh-b-workspace-enhancer",
       "description": "Adds git to DSH's Workspaces list: a status chip on every workspace, Update / Commit / Push, and a Git changes page in the right sidebar that compares this computer with GitHub's main (folder tree, old-vs-new code, open in Finder / VS Code).",

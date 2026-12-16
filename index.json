@@ -127,10 +127,10 @@
         "zh": "智能体管理"
       },
       "description": {
-        "en": "An Agents entry in the sidebar: every agent preset, which one new tasks use, what each agent is made of, and the MCP servers they can reach.",
-        "zh": "侧边栏中的“智能体”入口：列出每个 Agent 预设、新任务默认使用哪一个、每个智能体由哪些插件组成，以及它们能用的 MCP 服务器。"
+        "en": "The Agents list in the sidebar, the conversation's top View bar, and the right sidebar: every agent preset, which one new tasks use, what each agent is made of, and the MCP servers they can reach.",
+        "zh": "侧边栏、对话顶部的视图栏和右侧栏中的“智能体”列表：列出每个 Agent 预设、新任务默认使用哪一个、每个智能体由哪些插件组成，以及它们能用的 MCP 服务器。"
       },
-      "icon": "https://raw.githubusercontent.com/ML-hub476/dsh-b-agent-manager/2db6131a5d3319a3ae69ce1f11a338e3e6ce1c5b/icon.svg",
+      "icon": "https://raw.githubusercontent.com/ML-hub476/dsh-b-agent-manager/0eccbe9752e6ae3e70e5f700539c26bee2cee9e6/icon.svg",
       "author": "Bing Dai",
       "homepage": "https://github.com/ML-hub476/dsh-b-agent-manager",
       "repository": {
@@ -152,12 +152,12 @@
       },
       "versions": [
         {
-          "version": "0.2.2",
-          "publishTimestamp": 1797198133,
+          "version": "0.3.0",
+          "publishTimestamp": 1797388760,
           "source": {
             "type": "git",
             "url": "https://github.com/ML-hub476/dsh-b-agent-manager",
-            "commit": "2db6131a5d3319a3ae69ce1f11a338e3e6ce1c5b"
+            "commit": "0eccbe9752e6ae3e70e5f700539c26bee2cee9e6"
           },
           "engines": {}
         }

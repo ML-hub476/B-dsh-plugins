@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "owner": "ML-hub476",
   "plugins": [
     {
@@ -26,10 +26,10 @@
       "id": "agent-manager",
       "name": "B-dsh Agent Manager",
       "package": "@ml-hub476/b-dsh-agent-manager",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "kind": "bundle",
       "repo": "https://github.com/ML-hub476/dsh-b-agent-manager",
-      "description": "An Agents page in the DeepSeek Harness sidebar: every agent preset, the new-task default, each agent's plugins and configuration, and its MCP servers. Draft.",
+      "description": "The Agents list in the sidebar, the conversation's top View bar, and the right sidebar: every agent preset, which one new tasks use, what each agent is made of, and the MCP servers they can reach. Draft.",
       "since": "2026-12-04"
     },
     {

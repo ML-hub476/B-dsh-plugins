@@ -4,7 +4,7 @@ One index of the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harn
 plugins I have published. Every entry links to the repository that holds its source. This page
 is what I check when I want to know what exists, where it lives, and what version is current.
 
-_Last updated: 15 December 2026._
+_Last updated: 16 December 2026._
 
 ## Plugins
 
@@ -12,7 +12,7 @@ _Last updated: 15 December 2026._
 | --- | --- | --- | --- | --- |
 | **B-dsh Skills Browser** | `@ml-hub476/b-dsh-skills-browser` | A **Skills** page in the DSH sidebar: every skill the app can load, with its description, source, file path, and an editor for personal skills. | 0.1.0 | [dsh-b-skills-browser](https://github.com/ML-hub476/dsh-b-skills-browser) |
 | **B-dsh LocalAndOnline model connection** | `@ml-hub476/b-dsh-local-and-online-model-connection` | One install for local GGUF models (download, run, OpenAI-compatible endpoint) and Claude / ChatGPT account sign-in on the Models page. | 0.1.0 | [dsh-b-ai-model-connection](https://github.com/ML-hub476/dsh-b-ai-model-connection) |
-| **B-dsh Agent Manager** | `@ml-hub476/b-dsh-agent-manager` | An **Agents** page in the DSH sidebar: every agent preset, which one new tasks use, each agent's plugins and configuration, and the MCP servers they can reach. Draft. | 0.2.2 | [dsh-b-agent-manager](https://github.com/ML-hub476/dsh-b-agent-manager) |
+| **B-dsh Agent Manager** | `@ml-hub476/b-dsh-agent-manager` | The **Agents** list in the sidebar, the conversation's top View bar, and the right sidebar: every agent preset, which one new tasks use, what each agent is made of, and the MCP servers they can reach. Draft. | 0.3.0 | [dsh-b-agent-manager](https://github.com/ML-hub476/dsh-b-agent-manager) |
 | **B-dsh Model Viewer** | `@ml-hub476/b-dsh-model-viewer` | A **Models** page in the DSH sidebar: foldable bar charts per benchmark, API prices, context sizes, and a cost calculator. | 0.1.0 | [dsh-b-model-viewer](https://github.com/ML-hub476/dsh-b-model-viewer) |
 | **B-dsh Workspace Enhancer** | `@ml-hub476/b-dsh-workspace-enhancer` | Adds git to DSH's Workspaces list: a status chip on every workspace, Update / Commit / Push, and a Git changes page in the right sidebar that compares this computer with GitHub's main (folder tree, old-vs-new code, open in Finder / VS Code). | 0.5.0 | [dsh-b-workspace-enhancer](https://github.com/ML-hub476/dsh-b-workspace-enhancer) |
 

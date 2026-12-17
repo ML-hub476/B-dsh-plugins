@@ -4,7 +4,7 @@ One index of the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harn
 plugins I have published. Every entry links to the repository that holds its source. This page
 is what I check when I want to know what exists, where it lives, and what version is current.
 
-_Last updated: 16 December 2026._
+_Last updated: 17 December 2026._
 
 ## Plugins
 
@@ -14,7 +14,7 @@ _Last updated: 16 December 2026._
 | **B-dsh LocalAndOnline model connection** | `@ml-hub476/b-dsh-local-and-online-model-connection` | One install for local GGUF models (download, run, OpenAI-compatible endpoint) and Claude / ChatGPT account sign-in on the Models page. | 0.1.0 | [dsh-b-ai-model-connection](https://github.com/ML-hub476/dsh-b-ai-model-connection) |
 | **B-dsh Agent Manager** | `@ml-hub476/b-dsh-agent-manager` | The **Agents** list in the sidebar, the conversation's top View bar, and the right sidebar: every agent preset, which one new tasks use, what each agent is made of, and the MCP servers they can reach. Draft. | 0.3.0 | [dsh-b-agent-manager](https://github.com/ML-hub476/dsh-b-agent-manager) |
 | **B-dsh Model Viewer** | `@ml-hub476/b-dsh-model-viewer` | A **Models** page in the DSH sidebar: foldable bar charts per benchmark, API prices, context sizes, and a cost calculator. | 0.1.0 | [dsh-b-model-viewer](https://github.com/ML-hub476/dsh-b-model-viewer) |
-| **B-dsh Workspace Enhancer** | `@ml-hub476/b-dsh-workspace-enhancer` | Adds git to DSH's Workspaces list: a status chip on every workspace, Update / Commit / Push, and a Git changes page in the right sidebar that compares this computer with GitHub's main (folder tree, old-vs-new code, open in Finder / VS Code). | 0.6.0 | [dsh-b-workspace-enhancer](https://github.com/ML-hub476/dsh-b-workspace-enhancer) |
+| **B-dsh Workspace Enhancer** | `@ml-hub476/b-dsh-workspace-enhancer` | Adds git to DSH's Workspaces list (status chip, Update / Commit / Push, a Git changes page comparing this computer with GitHub's main), shows what needs a look at every sidebar level, orders folders and Workspaces by Last updated or by hand, and adds an Updates tab to the Plugins page with Update buttons. | 0.10.0 | [dsh-b-workspace-enhancer](https://github.com/ML-hub476/dsh-b-workspace-enhancer) |
 
 ## Add this index to DSH
 
